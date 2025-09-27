@@ -1,0 +1,47 @@
+# Lazarus project files
+*.lps
+*.lpi
+*.compiled
+*.bak
+*.ppu
+*.o
+*.or
+*.rst
+*.dcu
+*.map
+*.pdb
+*.res
+*.exe
+*.dll
+*.so
+*.dylib
+*.out
+*.log
+
+# Lazarus backup and autosave
+*.~pas
+*.~pp
+*.~inc
+*.~dfm
+*.~lfm
+*.~lrs
+*.~txt
+
+# Lazarus-generated config
+*.cfg
+*.local
+*.stat
+
+# Unit output folders
+lib/
+units/
+backup/
+build/
+bin/
+
+# OS-specific
+.DS_Store
+Thumbs.db
+
+# Git
+.git/
