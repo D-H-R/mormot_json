@@ -33,14 +33,9 @@ type
   { TForm1 }
 
   TForm1 = class(TForm)
-    Button1: TButton;
-    Button2: TButton;
     Button3: TButton;
     Memo1: TMemo;
-    procedure Button1Click(Sender: TObject);
-    procedure Button2Click(Sender: TObject);
     procedure Button3Click(Sender: TObject);
-    procedure FormCreate(Sender: TObject);
   private
 
   public
@@ -56,55 +51,6 @@ implementation
 
 { TForm1 }
 
-procedure TForm1.Button1Click(Sender: TObject);
-var
-  ItemDict: IKeyValue<RawUtf8, TItem>;
-  Items: TDynArray;
-  Data: TIntegerDynArray;
-  Item: TItem;
-  json: RawUtf8;
-begin
-  //ItemDict := Collections.NewKeyValue<RawUtf8, TItem>;
-  //Items.Init(TypeInfo(Titem), nil);
-
-  Item.Name := 'apple';
-  Items.Add(Item);
-
-  //ItemDict.Add('ID47', Item);
-  //ItemDict['ID47'] := Item;
-
-  //json := DynArraySaveJson(Items).;
-  Memo1.Text := json;
-end;
-
-procedure TForm1.Button2Click(Sender: TObject);
-var
-  ItemArray: TItemArray;
-  DA: TDynArray;
-  Item: TItem;
-  Json: RawUtf8;
-begin
-  // Initialize the TDynArray wrapper with RTTI and link to ItemArray
-  DA.Init(TypeInfo(TItemArray), ItemArray);
-
-  // Add first item
-  Item.Name := 'apple';
-  DA.Add(Item);
-
-  // Add second item
-  Item.Name := 'carrot';
-  DA.Add(Item);
-
-  Item.Name := 'carrot';
-  DA.Add(Item);
-
-  // Serialize to JSON
-  Json := DynArraySaveJson(ItemArray, TypeInfo(TItem));
-
-  // Output result
-  Memo1.Text := Json;
-end;
-
 procedure TForm1.Button3Click(Sender: TObject);
 var
   Storage: TStorage;
@@ -115,11 +61,7 @@ begin
   Storage.Items[0].Name := 'Foo';
   Storage.Items[1].Name := 'Bar';
 
-   Memo1.Text := RecordSaveJson(Storage, TypeInfo(TStorage));
-end;
-
-procedure TForm1.FormCreate(Sender: TObject);
-begin
+  Memo1.Text := RecordSaveJson(Storage, TypeInfo(TStorage));
 end;
 
 end.
