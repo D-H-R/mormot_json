@@ -1,6 +1,5 @@
 # Lazarus project files
 *.lps
-*.lpi
 *.compiled
 *.bak
 *.ppu
